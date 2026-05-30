@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منيو حمص الإلكتروني</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ستايل إضافي لبيانات الزبون جوة السلة */
+        .customer-inputs { padding: 15px; border-top: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); margin-top: 10px; border-radius: 10px; }
+        .customer-inputs h4 { font-size: 13px; color: #ffa502; margin-bottom: 10px; }
+        .customer-inputs input { width: 100%; padding: 10px; margin-bottom: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white; font-family: 'Cairo'; font-size: 13px; }
+        .customer-inputs input:focus { border-color: #ff4757; outline: none; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo"><h1>Homs <span>Menu</span></h1></div>
+        <div class="header-controls" style="display: flex; gap: 10px; align-items: center;">
+            <a href="dashboard.html" class="admin-control-btn" id="admin-trigger" title="لوحة التحكم"><i class="fas fa-user-cog"></i></a>
+            <div class="cart-icon-container" id="cart-trigger">
+                <i class="fas fa-shopping-basket"></i>
+                <span class="cart-counter" id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="categories-nav" id="categories-container"></nav>
+
+    <main class="menu-container">
+        <h2 class="section-title" id="current-category-title">كل الأصناف</h2>
+        <div class="items-grid" id="items-container"></div>
+    </main>
+
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag"></i> سلتك</h3>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        
+        <div class="cart-items" id="cart-items-container">
+            <p class="empty-msg">السلة فارغة حالياً..</p>
+        </div>
+
+        <div class="customer-inputs">
+            <h4><i class="fas fa-user-edit"></i> بيانات التوصيل / الطلب:</h4>
+            <input type="text" id="cust-name" placeholder="اسمك الكريم (مثال: محمد أحمد)" required>
+            <input type="tel" id="cust-phone" placeholder="رقم موبايلك (مثال: 01xxxxxxxxx)" required>
+        </div>
+
+        <div class="cart-footer">
+            <div class="total-price-box">
+                <span>الإجمالي الكلي:</span>
+                <span id="total-price">0.00</span> ج.م
+            </div>
+            <button class="checkout-btn" id="checkout-btn">تأكيد الطلب وإرسال للواتساب</button>
+        </div>
+    </div>
+
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
